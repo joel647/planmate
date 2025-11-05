@@ -1,0 +1,165 @@
+*{
+    border: 0%; 
+    padding: 0%;
+    box-sizing: border-box;
+}
+
+/* backgrounds */
+
+body{
+    background-color: #0B8778;
+    height: 100vh;
+}
+
+.container{
+    margin: 3%;
+    border-radius: 12px;
+    /* display: flex; */
+    padding: 2%;
+    background: url(/images/backgrond.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    height:fit-content;
+    border:  1px solid red;
+}
+/* backgrounds */
+
+
+
+/* nav */
+
+
+
+.Gnav  {
+
+    display: flex;
+    align-content: center;  
+    border-radius: 6px;
+    justify-content: space-between;
+    /* border: 1px solid red;   */
+    padding: 7px;
+    backdrop-filter: filter(2px) ; 
+
+    background-color: #271c2081;
+    margin: 0px 0px 40px ;
+}
+
+.menu{
+    border: 1px solid red;
+    padding: 6px;
+    backdrop-filter: blur(7px);
+    border-radius: 6px;
+}
+.Gnav a{
+    text-decoration: none;
+    font-size: 18px;
+    color: #dec9c9;
+    text-transform: uppercase;
+    padding: 1.8px 13px 1.8px;
+    background-color:#4f7e795b;
+    border-radius: 6px;
+    
+}
+
+.Gnav a:hover{
+    background-color:#775c4e3a;
+    border-right:1px solid rgb(194, 155, 78);
+    border-bottom:1.5px solid rgba(194, 155, 78, 0.397);
+}
+
+.service {
+    width: 43px;
+    margin: 0px 0px 0px 20px;
+}
+
+.firstnav{
+    margin: 5px 0px 0px 100px;
+ }
+
+.secondnav{
+    margin: 20% 0px 0px 0px;
+
+}
+
+
+.secondnav a{
+    padding: 0px 10px 0px 10px;
+}
+
+.secondnav{
+    margin: 5px 10px 0px 10px;
+ 
+}
+
+
+/* nav */
+
+
+/* btn */
+
+   .btn {
+    background-color:#5aa69f7f;
+    color: white;   
+    font-size: 12px;    
+    border: none;
+    cursor: pointer;
+    width: 180px;
+    text-align: center;
+    display: block ;
+    text-transform: uppercase;
+    padding: 7px;
+    border-radius: 5px;
+        text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  button:hover{
+    backdrop-filter: blur(90px);
+}
+
+   .btn:hover {
+       background: #369489a5;
+       backdrop-filter: blur(90px);
+    }
+   
+    .flex{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0px  34% 30px;
+        width: 25%;
+    }
+    .flex a{
+        width: 120px;
+        border-radius: 12px;
+        margin:0px   0px 20px;
+
+    }
+    /* btn */
+    
+    
+    
+    /* Texts */
+    h4{
+    font-family:Arial, Helvetica,serif ;
+    color: white;
+    word-spacing: 5px;
+    font-size: 45px ;
+    text-align: center;
+    width: fit-content;
+    margin: 80px 20% 10px;
+    text-shadow: 2px 2px 2.3px ;
+}
+
+p{
+    color: #c4f5efd3;
+    width: 86%;
+    font-size: 20px;    
+    text-align: center ;
+    margin: -9px 7%  22px;
+}
+
+/* Texts */
+

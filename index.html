@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>logIn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="/login/login.css">
+</head>
+<body>
+    <div class="container">
+            <div class="logTextCointainer">
+                <div class="text">
+                    <h4>HI Joel </h4> 
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint eveniet, 
+                        reiciendis inventore labore laboriosam ipsam aut deleniti enim veniam a 
+                        ipsum at delectus placeat pariatur facere atque exercitationem eius dolor.</p>
+            </div>
+            <div class="login-container">
+                 <h2>welcome back</h2>
+                <div id="loginForm">
+                    <!-- <label class="email" for="email">username:</label>
+                   <input type="text" id="username" name="username" placeholder="Enter your username">
+        
+        
+                 
+                   <label for="password">Password:</label>
+                     <input type="text"   id="password" name="username" placeholder="Enter your password" autocomplete="current-username "> -->
+                       <!-- <input type="password" id="password" name="password" placeholder="Enter your password" minlength="8" required><br> -->
+                       <!-- <p>remember me</p><input type="checkbox"  id="checkbox">  -->
+                       <!-- <div class="form-group">
+                            <div class="remember">
+                                <input type="checkbox"  id="checkbox"> 
+                       </div> -->
+                        
+           
+            <input 
+            type="text" 
+            id="username" 
+            name="username" 
+            placeholder="Enter your username" 
+            autocomplete="current-username ">
+
+            <span class="form-group">
+
+                <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                placeholder="Enter your password" 
+                autocomplete="current-password">
+               
+                <input 
+                type="checkbox"  
+                id="checkbox"> 
+
+            </span>   
+                            <p class="creatAcc"  id="forget">forgetyour password ?</p>
+
+                 <button id="loginButton" class="logInbtn" >Login</button>
+       
+                  <div class="form-group2">
+                       <p class="creatAcc">Don't  have an account ?</p>
+                       <a class="creatAccLink" href="/sign/signin.html">sign In</a>
+                  </div>
+       
+                  <p id="passwordError" class="error"> </p>
+            
+               </div>
+            </div>
+            </div>
+
+    </div>
+
+     <script type="module" src="/login/login.js"></script>
+
+</body>
+</html>

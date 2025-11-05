@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="profile.css">
+    <title>Profile</title>
+</head>
+<body>
+ <div class="container">
+  
+    <div class="logTextCointainer">
+      <div class="text">
+        <h4>Manage your <br> profile,  create profile </h4> 
+        <!-- current profile -->
+        <form >
+                    <!-- <input type="file" name="" id="welcomeMessage"> -->
+                    <img id="currentPro"  src="/images/profile.jpg" alt="">
+                 
+
+          <h2 id="welcomeMessage">joel adeagbo</h2> 
+          
+          <h1> About me</h1>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. 
+            Aut nesciunt voluptates temporibus qui, voluptatum ipsum aspernatur, 
+            nostrum omnis eveniet aliquam dolores, 
+            quas vitae suscipit repudiandae dolorem maxime iusto dolorum possimus?</p>
+         
+
+          <!-- <input type="text" id="amount" placeholder="Enter amount" required> -->
+          
+            <h1>Intrest</h1>
+          <div class="enquiries">
+
+            <div class="groups"  >
+        
+          
+   
+        <div class="flexDiv">
+                    <div class="groupsdiv">
+                      <button href="#"  id="accSec" > account security</button>
+                  </div>
+                  
+                  <div class="groupsdiv">
+                  <button href="#" id="failTrac">failed Transaction</button>
+                  </div>
+
+                  <div class="groupsdiv">
+                      <button href="#" id="logPro">login problems</button>
+                  </div>
+
+                  <div class="groupsdiv">
+                    <button href="#" id="delRef">delayed refund</button>
+                  </div>
+
+                  <div class="groupsdiv" >
+                  <button href="#" id="accIss"> account Issue</button>
+                </div>
+        </div>
+         
+   
+           <!-- More -->
+         
+          <div class="flexDiv">
+            <div class="groupsdiv">
+              <button href="#" id="tracErr">Transaction Error</button>
+          </div>
+    
+          <div class="groupsdiv" >
+              <button href="#" id="accIss"> account Issue</button>
+          </div>
+          
+    
+          <div class="groupsdiv" >
+            <button href="#" id="payIss">paymaent issue</button>
+          </div>
+    
+          <div class="groupsdiv" >
+              <button href="#" id="serDis" >service distruption</button>
+           </div>  
+    
+           <div class="groupsdiv" >
+            <button href="#" id="other">other issue</button>
+         </div>
+          </div>
+   
+         </div>
+       </div>
+        </form>
+</div>  
+         
+        <div class="login-container">
+               
+                 <!-- updating profile -->
+            <div class="log-container-contents">
+              
+              <h2>Edit profile</h2>
+              <img  class="currentPro" src="/images/profile.jpg" alt="">
+   
+             <form id="profileForm">
+
+               <label for="phone">full Name:</label>
+               <input type="tel" id="phone" placeholder="Enter your full Name" required >
+         
+               <label for="amount">Gender :</label>
+               <input type="text" id="amount" placeholder="Enter amount" required>
+
+               <label for="provider">Priorities:</label>
+               <select id="provider" required>
+                 <option value="">-- Select --</option>
+                 <option value="MTN">Work</option>
+                 <option value="GLO NG">Sturdy</option>
+                 <option value="AIRTEL">Research</option>
+                 <option value="9 MOBILE">as</option>
+                 <option value="9 MOBILE">as</option>
+                 <option value="9 MOBILE">as</option>
+                 <option value="9 MOBILE">as</option>
+               </select>   
+               <label for="amount">about me:</label> <br>
+               <input class="textarea" type="text" id="textarea" placeholder="what wouldyou like to discuss"> 
+               <button type="submit" id="save-changes">SAVE CHANGES</button>
+               
+             </form>
+             
+       <!-- <p id="message"></p>  -->
+            </div>
+
+            
+        </div>      
+      
+      </div>
+
+     <script type="module" src="/profile/profile.js"></script>
+
+ </div>
+</body>
+</html>

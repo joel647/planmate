@@ -1,0 +1,245 @@
+*{
+    border: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #0B8778;
+}
+
+.container{
+    margin: 3%;
+    border-radius: 12px;
+    display: flex;
+    padding: 2%;
+    background: url(/images/backgrond.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    height:fit-content;
+    /* margin: 0%; */
+}
+
+
+
+.icons{
+    display: flex;  
+    margin-left: 20px;
+    justify-content: space-around;
+    width: 250px;
+}
+.logTextCointainer{
+  display: flex;
+  backdrop-filter: blur(7px);
+}
+.text{
+    margin: auto;
+    padding: 7%;
+    text-align: start  ;
+    height: auto;
+    width: auto;
+
+}
+
+.text h4{
+    font-family:Arial, Helvetica,serif ;
+    font-size: 27px;
+    /* text-align: justify; */
+    color: white;
+    word-spacing: 2px;
+    font-size: 45px;
+    text-shadow: 2px 2px 2.3px ;
+}
+
+.text p{
+    color: #c4f5efd3;
+}
+
+.login-container {
+    padding: 45px;
+    box-shadow: 0 0px 0px rgba(0, 0, 0, 0.575);
+    width: 80%;
+    max-width: 400px;
+    backdrop-filter: blur(30px);
+    background-color: #101111a0;  
+  }
+
+.login-container  h2{
+    text-align: center;
+    margin-top: -1px;
+    color: #fff;
+    margin-right: auto;
+    /* width: 200px; */
+    font-size: 40px;
+    text-shadow: 0.5px 2px 1px ;
+    letter-spacing: 2px;
+  }
+
+  .form-group {
+    display: flex;
+  }
+
+ 
+  /* #password{
+    width: 200%; 
+    margin-right: 20     0px; 
+    margin: 0px 250px 0px;
+     border:  1px solid red;
+  } */
+
+  .email{
+    margin-top: 5px;
+ }
+  label {
+    display: block;
+    margin-bottom: -12px;
+    color: #ffffffad;
+  }
+
+  input[type="text"], input[type="password"] {
+    width:95%;
+    padding: 3px;
+    outline: none;
+    border-radius: 4.7px;
+    background: transparent;
+    margin-bottom: 10px;
+  }
+  input:hover{
+    border-bottom: 2.6px solid #3694894d;
+
+  }
+
+  input{
+    border: 1px solid #ffffff00;
+    border-bottom: 1.6px solid #ffffffa9;
+    margin-top: 20px;
+  }
+
+  input:focus-within::after{
+    border-bottom: 2px solid #ffffff34;
+  }
+  button {
+    width: 95%;
+    padding: 5px;
+    background:#3694894d;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 6px 4px 10px;
+  }
+
+  i{
+    font-size: 15px;
+    color: white;
+    padding: 2px 2px;
+    margin: 5px 5px;
+  }
+
+  i:hover{
+    color: #369489bd;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background: #3694897e;
+    
+  }
+
+  .error {
+    color:rgba(255, 38, 0, 0.884);
+    font-size: 14px;
+    font-weight: 500;
+    margin: 10px -35px 0px;
+    text-align: center;
+    /* padding: 10px; */
+    width: 400px;
+    letter-spacing: 5px;
+  }
+  
+  .form-group{
+    justify-content: space-between;
+    display: block;
+    /* border: 1px solid red; */
+    margin-top: 8PX;
+    width: 350px;
+ 
+    
+  }
+
+  #forget{
+    color: #ffffffad;
+    margin-right: 50px;
+
+  }
+
+  .remember{
+    display: flex;
+    align-items: center;
+  }
+
+  #checkbox{
+    width: 12px;
+    /* margin-left: 13px;  */
+    margin-top: 2px;
+  }
+
+  p{
+    color: #ece7e771;
+
+  }
+
+  .form-group2{
+    display: flex;
+    align-items: center ;
+    justify-content: space-between;
+    /* color: #341313; */
+    /* border: 1px solid red; */
+    font-size: 14px;
+    margin-left: 35px;
+    /* margin: -3px 0px; */
+    width: 90%;
+    /* width: auto; */
+  }
+
+ 
+  .creatAccLink{
+    margin-right: 45px;
+    border-radius:8px ;
+    text-decoration: none;
+    font-size: 15px;
+    color: #ffffffad;
+    font-style:italic ;
+ }
+
+
+.creatAcc{
+    margin-right: 50px;
+    color: #ece7e771;
+  
+}
+
+ .creatAccLink:hover{
+    color: #0B8778;
+    transform: rotate(360deg);
+    transition: 0.5s ease-in-out;
+    background-color: #21110811;
+    border-bottom: 1.5px solid #0B8778;
+    border-radius: 0%;
+ }
+
+ @media (min-width:412px) and (max-width:892px){
+    .logTextCointainer{
+      display: block;
+    }   
+
+    .login-container{
+      margin: auto;
+      /* margin-top: 130px; */
+      width: 90%;
+  }    
+
+ }

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sign-in</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="/sign/signin.css">
+</head>
+<body>
+    <div class="container">
+            <div class="logTextCointainer">
+                <div class="text">
+                    <h4>let get statedb </h4> 
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint eveniet, 
+                        reiciendis inventore labore laboriosam ipsam aut deleniti enim veniam a 
+                        ipsum at delectus placeat pariatur facere atque exercitationem eius dolor.</p>
+            </div>
+               <div class="login-container">
+        <h2 id="headTag">Sign In</h2>
+        <form id="logInForm">
+
+
+
+            <input 
+            type="text" 
+            id="username" 
+            name="username" 
+            placeholder="Enter your username" 
+            autocomplete="current-username ">
+            
+            <input 
+            type="text" 
+            id="email" 
+            name="Email" 
+            placeholder="Enter your email" 
+            autocomplete="email">
+    
+            <span class="form-group">
+
+                <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                placeholder="Enter your password" 
+                autocomplete="current-password">
+               
+                <input 
+                type="checkbox"  
+                id="checkbox"> 
+
+            </span>   
+            
+            <span class="form-group">
+
+                <input 
+                type="password" 
+                id="comfirmPassword" 
+                name="password" 
+                placeholder="Re-enter your password" 
+                autocomplete="current-password">
+               
+                <input 
+                type="checkbox"  
+                id="comfirmCheckbox"
+                class=""
+> 
+
+            </span>
+
+           <div
+           class="form-group2">
+
+            <p 
+            class="creatAcc">
+            Already have an account ?
+            </p>
+                
+            <a 
+            class="creatAccLink" 
+            href="/pages/login/login.html">
+            logIn
+            </a>
+
+           </div>
+
+    
+          <button  
+          id="signIn"
+          >
+          Sign In
+       
+        </button>
+           <p id="passwordError" class="error">sss </p>
+
+
+           
+        </form>
+      </div>    
+            </div>
+
+    </div>
+
+     <script type="module" src="/sign/sign.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Stopwatch</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #222;
+            font-family: Arial, sans-serif;
+        }
+
+        .timer-container {
+            text-align: center;
+            background-color: #333;
+            padding: 40px 60px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        #display {
+            font-size: 6em;
+            color: #00ff6a; /* Bright green for a digital look */
+            background-color: #111;
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 3px solid #00aa44;
+            min-width: 200px;
+            display: inline-block;
+            font-weight: bold;
+            font-family: 'Courier New', monospace; /* Monospace font for digits */
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            /* visibility: hidden; */
+        }
+
+        .input-group label {
+            color: #ccc;
+            margin-right: 10px;
+        }
+
+        .input-group input {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background-color: #444;
+            color: #fff;
+            width: 50px;
+            text-align: center;
+            /* -moz-appearance: textfield; Hide arrows in Firefox */
+        }
+
+        /* Hide arrows in Chrome/Safari/Edge */
+        .input-group input::-webkit-outer-spin-button,
+        .input-group input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+
+        .buttons button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        #startBtn {
+            background-color: #00cc66;
+            color: white;
+        }
+
+        #startBtn:hover {
+            background-color: #00aa44;
+        }
+
+        #pauseBtn {
+            background-color: #ff9900;
+            color: white;
+        }
+
+        #pauseBtn:hover {
+            background-color: #cc7a00;
+        }
+
+        #resetBtn {
+            background-color: #cc0000;
+            color: white;
+        }
+
+        #resetBtn:hover {
+            background-color: #aa0000;
+        }
+
+        .buttons button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="timer-container">
+        <h1>⏳ Countdown Timer</h1>
+        <div class="input-group">
+            <label for="minutes">Minutes:</label>
+            <input type="number" id="minutes" value="4" min="0" max="99" aria-label="Set minutes">
+
+            <label for="seconds">Seconds:</label>
+            <input type="number" id="seconds" value="3" min="0" max="59" aria-label="Set seconds">
+        </div>
+        <div id="display">01:30</div>
+        <div class="buttons">
+            <button id="startBtn">Start</button>
+            <button id="pauseBtn" disabled>Pause</button>
+            <button id="resetBtn">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const minInput = document.getElementById('minutes');
+        const secInput = document.getElementById('seconds');
+
+        let interval = null;
+        let totalSeconds = 0;
+        let isRunning = false;
+        let initialSeconds = 0;
+
+        // Function to update the display
+        function updateDisplay(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = seconds % 60;
+            const formattedMinutes = String(minutes).padStart(2, '0');
+            const formattedSeconds = String(remainingSeconds).padStart(2, '0');
+            display.textContent = `${formattedMinutes}:${formattedSeconds}`;
+        }
+
+        // Initialize the timer from inputs on load and input change
+        function setInitialTime() {
+            let minutes = parseInt(minInput.value) || 0;
+            let seconds = parseInt(secInput.value) || 0;
+            // Cap seconds at 59
+            if (seconds > 59) {
+                minutes += Math.floor(seconds / 60);
+                seconds %= 60;
+                secInput.value = seconds;
+                minInput.value = minutes;
+            }
+            totalSeconds = (minutes * 60) + seconds;
+            initialSeconds = totalSeconds;
+            updateDisplay(totalSeconds);
+            // Update button states
+            startBtn.disabled = totalSeconds <= 0;
+            pauseBtn.disabled = true;
+            resetBtn.disabled = totalSeconds <= 0;
+        }
+
+        // Countdown logic
+        function startCountdown() {
+            if (isRunning || totalSeconds <= 0) return;
+
+            isRunning = true;
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            resetBtn.disabled = false;
+            minInput.disabled = true;
+            secInput.disabled = true;
+
+            interval = setInterval(() => {
+                totalSeconds--;
+                updateDisplay(totalSeconds);
+
+                if (totalSeconds <= 0) {
+                    clearInterval(interval);
+                    isRunning = false;
+                    display.textContent = "00:00";
+                    startBtn.disabled = true;
+                    pauseBtn.disabled = true;
+                    minInput.disabled = false;
+                    secInput.disabled = false;
+                    alert("Time's up!"); // Notification when countdown finishes
+                }
+            }, 1000); // Update every 1 second (1000ms)
+        }
+
+        // Pause logic
+        function pauseCountdown() {
+            if (!isRunning) return;
+
+            clearInterval(interval);
+            isRunning = false;
+            startBtn.textContent = 'Resume';
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            minInput.disabled = false;
+            secInput.disabled = false;
+        }
+
+        // Reset logic
+        function resetCountdown() {
+            clearInterval(interval);
+            isRunning = false;
+            
+            // Re-read initial time from inputs
+            setInitialTime();
+
+            startBtn.textContent = 'Start';
+            startBtn.disabled = totalSeconds <= 0;
+            pauseBtn.disabled = true;
+            resetBtn.disabled = totalSeconds <= 0;
+            minInput.disabled = false;
+            secInput.disabled = false;
+        }
+
+        // Event Listeners
+        startBtn.addEventListener('click', startCountdown);
+        // pauseBtn.addEventListener('click', pauseCountdown);  
+        // resetBtn.addEventListener('click', resetCountdown);
+        minInput.addEventListener('input', setInitialTime);
+        secInput.addEventListener('input', setInitialTime);
+
+        // Initial setup
+        setInitialTime();
+    </script>
+</body>
+</html>
